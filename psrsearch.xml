@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<extension version="1.0" type="plugin" group="cron">
+	<name>Cron - Psrsearch Cron Jobs</name>
+	<description>Cron jobs supporting Psrsearch</description>
+	<files>
+		<filename plugin="psrsearch">psrsearch.php</filename>
+	</files>
+	<languages>
+		<language tag="en-GB">en-GB.plg_cron_psrsearch.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+		</fields>
+	</config>
+</extension>
+
