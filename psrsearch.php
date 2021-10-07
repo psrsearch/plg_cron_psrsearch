@@ -23,8 +23,8 @@ class plgCronPsrsearch extends \Hubzero\Plugin\Plugin
 		$obj->plugin = $this->_name;
 		$obj->events = array(
 			array(
-				'name' => 'psrsearch',
-				'label' => Lang::txt('PLG_CRON_PSRSEARCH'),
+				'name' => 'psrsearchRollups',
+				'label' => Lang::txt('PLG_CRON_PSRSEARCH_ROLLUPS'),
 				'params' => ''
 			)
 		);
@@ -34,10 +34,10 @@ class plgCronPsrsearch extends \Hubzero\Plugin\Plugin
 
 	public function psrsearchRollups()
 	{
-		\Models\ViewedPlots::rollupYears();
-		\Models\ViewedPlots::rollupMonths();
-		\Models\ViewedPlots::rollupWeeks();
-		\Models\ViewedPlots::rollupTotals();
+		Models\ViewedPlots::rollupYears();
+		Models\ViewedPlots::rollupMonths();
+		Models\ViewedPlots::rollupWeeks();
+		Models\ViewedPlots::rollupTotals();
 
 		return true;
 	}
