@@ -11,6 +11,7 @@ defined('_HZEXEC_') or die();
 use \Components\Psrsearch\Models;
 
 include_once Component::path('com_psrsearch') . '/models/ViewedPlots.php';
+include_once Component::path('com_psrsearch') . '/models/Plots.php';
 
 class plgCronPsrsearch extends \Hubzero\Plugin\Plugin
 {
@@ -26,6 +27,11 @@ class plgCronPsrsearch extends \Hubzero\Plugin\Plugin
 				'name' => 'psrsearchRollups',
 				'label' => Lang::txt('PLG_CRON_PSRSEARCH_ROLLUPS'),
 				'params' => ''
+			),
+			array(
+				'name' => 'psrsearchStageUnfinishedPlots',
+				'label' => Lang::txt('PLG_CRON_PSRSEARCH_STAGE_UNFINISHED_PLOTS'),
+				'params' => ''
 			)
 		);
 
@@ -39,6 +45,13 @@ class plgCronPsrsearch extends \Hubzero\Plugin\Plugin
 		Models\ViewedPlots::rollupWeeks();
 		Models\ViewedPlots::rollupTotals();
 
+		return true;
+	}
+
+	public function psrsearchStageUnfinishedPlots()
+	{
+		// staging survey_id 8
+		Models\Plots::stage_unfinished_plots(8,20000);
 		return true;
 	}
 }
