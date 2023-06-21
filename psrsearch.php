@@ -40,6 +40,7 @@ class plgCronPsrsearch extends \Hubzero\Plugin\Plugin
 
 	public function psrsearchRollups()
 	{
+		Models\ViewedPlots::rollupViews();
 		Models\ViewedPlots::rollupYears();
 		Models\ViewedPlots::rollupMonths();
 		Models\ViewedPlots::rollupWeeks();
